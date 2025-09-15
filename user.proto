@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "pb/user";
+
+message GetUserInfoRequest {
+  uint64 user_id = 1;
+}
+message GetUserInfoResult{
+  uint64 id = 1;
+  string name = 2;
+}
+
+service UserService{
+  rpc GetUserInfoByUserID(GetUserInfoRequest) returns (GetUserInfoResult);
+}
